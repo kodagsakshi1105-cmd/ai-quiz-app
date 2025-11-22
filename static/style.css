@@ -1,0 +1,68 @@
+body {
+  font-family: "Inter", sans-serif;
+  background: linear-gradient(135deg, #d6e0ff, #f6e7ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  width: 350px;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 22px;
+  color: #1d2d5b;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+input[type="text"],
+input[type="password"] {
+  width: 80%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  margin-bottom: 15px;
+}
+
+button {
+  background: #446bff;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+button:hover {
+  background: #2b4edd;
+}
+
+.lang-btn {
+  background: white;
+  border: 1px solid #ccc;
+  color: #333;
+  margin: 5px;
+  border-radius: 10px;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+.lang-btn.active {
+  background: #446bff;
+  color: white;
+}

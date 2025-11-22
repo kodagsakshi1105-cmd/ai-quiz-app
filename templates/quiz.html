@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz - {{ session.language }}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1c1c1c, #2c2f48);
+            color: #fff;
+            min-height: 100vh;
+        }
+        body, h1, h2, h3, h4, h5, h6, p, span, label, a {
+            color: #ffffff !important;
+        }
+        a:hover { color: #ffd700 !important; }
+
+        .container {
+            max-width: 700px;
+            margin: 50px auto;
+        }
+        .card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+            color: #ffffff !important; /* force all card text white */
+        }
+        .card * {
+            color: #ffffff !important; /* force all child elements white */
+        }
+        .card:hover { transform: translateY(-5px); }
+
+        h1 { text-align: center; font-weight: 700; margin-bottom: 20px; color: #ffd700; }
+        .progress-info { text-align: center; margin-bottom: 20px; font-weight: 600; }
+
+        .options label {
+            display: block;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            border: 1px solid #444;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: rgba(255,255,255,0.05);
+        }
+        .options input[type="radio"] { margin-right: 10px; }
+        .options label:hover { background-color: rgba(255, 215, 0, 0.2); }
+
+        .btn-primary { background: #6a11cb; border: none; font-weight: 600; }
+        .btn-primary:hover { background: #2575fc; }
+
+        .btn-danger { background: #ff4c4c; border: none; }
+        .btn-danger:hover { background: #ff1a1a; }
+
+        .footer-links { text-align: center; margin-top: 25px; }
+        .footer-links a { color: #ffd700; text-decoration: none; margin: 0 10px; }
+        .footer-links a:hover { text-decoration: underline; }
+
+        /* Force question text to be white */
+        .question {
+            color: #ffffff !important;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h1>Quiz - {{ session.language }}</h1>
+
+        <div class="progress-info">
+            Question {{ qnum }}/10 | Score: {{ score }}
+        </div>
+
+        <form method="POST" action="{{ url_for('submit_answer') }}">
+            <div class="question">
+                {{ q.question }}
+            </div>
+
+            <div class="options mb-3">
+                {% for letter, opt in option_pairs %}
+                    <label>
+                        <input type="radio" name="option" value="{{ letter }}" required>
+                        <strong>{{ letter }}.</strong> {{ opt }}
+                    </label>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 mb-2">Submit Answer</button>
+        </form>
+
+        <form method="POST" action="{{ url_for('finish_quiz') }}">
+            <button type="submit" class="btn btn-danger w-100">Finish Quiz</button>
+        </form>
+
+        <div class="footer-links mt-3">
+            <a href="{{ url_for('dashboard') }}"><i class="bi bi-arrow-left-circle"></i> Back to Dashboard</a> |
+            <a href="{{ url_for('logout') }}"><i class="bi bi-box-arrow-right"></i> Logout</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

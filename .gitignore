@@ -1,0 +1,13 @@
+# Environment variables
+.env
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Database files
+instance/*.db
+data/*.json
+
+# VS Code settings
+.vscode/
